@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Wix xmlns="http://schemas.microsoft.com/wix/2006/wi"
+  xmlns:util="http://schemas.microsoft.com/wix/UtilExtension">
+  <Product Id="*"
+    Name="Cangjie Toolchain"
+    Language="1033"
+    Version="0.53.18"
+    Manufacturer="Cangjie"
+    UpgradeCode="85A1CF94-4079-4CA0-BE08-D00C8B22102C">
+
+    <Package InstallerVersion="200"
+      Compressed="yes"
+      InstallScope="perMachine"
+      Description="Installer for Cangjie Toolchain" />
+
+    <MajorUpgrade DowngradeErrorMessage="A newer version of [ProductName] is already installed." />
+    <MediaTemplate EmbedCab="yes" />
+
+    <Feature Id="ProductFeature" Title="Cangjie Toolchain" Level="1">
+      <ComponentGroupRef Id="ProductComponents" />
+      <ComponentGroupRef Id="EnvironmentVariables" />
+    </Feature>
+
+    <!-- UI -->
+    <UIRef Id="WixUI_InstallDir" />
+    <Property Id="WIXUI_INSTALLDIR" Value="INSTALLFOLDER" />
+
+    <!-- License Agreement (optional) -->
+    <!-- <WixVariable Id="WixUILicenseRtf" Value="License.rtf" /> -->
+  </Product>
+
+  <Fragment>
+    <Directory Id="TARGETDIR" Name="SourceDir">
+      <Directory Id="ProgramFilesFolder">
+        <Directory Id="INSTALLFOLDER" Name="Cangjie" />
+      </Directory>
+    </Directory>
+  </Fragment>
+
+  <Fragment>
+    <!-- Make sure to include the ID attribute -->
+    <ComponentGroup Id="ProductComponents" Directory="INSTALLFOLDER">
+      <!-- Components will be generated dynamically by build.ps1 -->
+    </ComponentGroup>
+    <ComponentGroup Id="EnvironmentVariables" Directory="INSTALLFOLDER">
+      <Component Id="CangjieEnvironmentVariables" Guid="a29b7576-e6fa-419a-96bf-d50e58c12c8f">
+        <!-- 设置 CANGJIE_HOME 环境变量 -->
+        <Environment Id="CANGJIE_HOME"
+          Name="CANGJIE_HOME"
+          Value="[INSTALLFOLDER]"
+          Permanent="no"
+          Action="set"
+          System="yes" />
+
+        <!-- 添加到 PATH 环境变量 - 运行时库路径 -->
+        <Environment Id="PATH_RUNTIME_LIB"
+          Name="PATH"
+          Value="[INSTALLFOLDER]runtime\lib\windows_x86_64_llvm;"
+          Permanent="no"
+          Part="first"
+          Action="set"
+          System="yes" />
+
+        <!-- 添加到 PATH 环境变量 - 库路径 -->
+        <Environment Id="PATH_LIB"
+          Name="PATH"
+          Value="[INSTALLFOLDER]lib\windows_x86_64_llvm;"
+          Permanent="no"
+          Part="first"
+          Action="set"
+          System="yes" />
+
+        <!-- 添加到 PATH 环境变量 - bin 目录 -->
+        <Environment Id="PATH_BIN"
+          Name="PATH"
+          Value="[INSTALLFOLDER]bin;"
+          Permanent="no"
+          Part="first"
+          Action="set"
+          System="yes" />
+
+        <!-- 添加到 PATH 环境变量 - 工具 bin 目录 -->
+        <Environment Id="PATH_TOOLS_BIN"
+          Name="PATH"
+          Value="[INSTALLFOLDER]tools\bin;"
+          Permanent="no"
+          Part="first"
+          Action="set"
+          System="yes" />
+
+        <!-- 添加到 PATH 环境变量 - 工具 lib 目录 -->
+        <Environment Id="PATH_TOOLS_LIB"
+          Name="PATH"
+          Value="[INSTALLFOLDER]tools\lib;"
+          Permanent="no"
+          Part="first"
+          Action="set"
+          System="yes" />
+      </Component>
+    </ComponentGroup>
+    <!-- Directory structure will be generated dynamically by build.ps1 -->
+    <DirectoryRef Id="INSTALLFOLDER">
+      <!-- Dynamic directories will be inserted here -->
+    </DirectoryRef>
+  </Fragment>
+</Wix>

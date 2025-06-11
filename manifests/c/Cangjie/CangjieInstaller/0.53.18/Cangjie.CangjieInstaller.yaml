@@ -1,0 +1,5 @@
+PackageIdentifier: Cangjie.CangjieInstaller
+PackageVersion: 0.53.18
+DefaultLocale: en-US
+ManifestType: version
+ManifestVersion: 1.1.0

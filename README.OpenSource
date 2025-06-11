@@ -1,0 +1,20 @@
+[
+    {
+        "Name": "WiX Toolset",
+        "License": "Microsoft Reciprocal License (Ms-RL)",
+        "License File": "https://github.com/wixtoolset/wix3/blob/develop/LICENSE.TXT",
+        "Version Number": "v3.11+",
+        "Owner": "WiX Toolset Team",
+        "Upstream URL": "https://github.com/wixtoolset/wix3",
+        "Description": "Windows Installer XML (WiX) toolset for building MSI packages."
+    },
+    {
+        "Name": "Cangjie Toolchain",
+        "License": "Proprietary",
+        "License File": "华为仓颉官方许可协议",
+        "Version Number": "v0.53.18",
+        "Owner": "华为技术有限公司",
+        "Upstream URL": "https://developer.harmonyos.com/cn/develop/cangjie",
+        "Description": "华为仓颉编程语言工具链，包含编译器、运行时和标准库。"
+    }
+]

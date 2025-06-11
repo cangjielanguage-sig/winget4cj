@@ -1,0 +1,549 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Wix xmlns="http://schemas.microsoft.com/wix/2006/wi" xmlns:util="http://schemas.microsoft.com/wix/UtilExtension">
+  <Product Id="*" Name="Cangjie Toolchain" Language="1033" Version="0.53.18" Manufacturer="Cangjie" UpgradeCode="85A1CF94-4079-4CA0-BE08-D00C8B22102C">
+    <Package InstallerVersion="200" Compressed="yes" InstallScope="perMachine" Description="Installer for Cangjie Toolchain" />
+    <MajorUpgrade DowngradeErrorMessage="A newer version of [ProductName] is already installed." />
+    <MediaTemplate EmbedCab="yes" />
+    <Feature Id="ProductFeature" Title="Cangjie Toolchain" Level="1">
+      <ComponentGroupRef Id="ProductComponents" />
+      <ComponentGroupRef Id="EnvironmentVariables" />
+    </Feature>
+    <!-- UI -->
+    <UIRef Id="WixUI_InstallDir" />
+    <Property Id="WIXUI_INSTALLDIR" Value="INSTALLFOLDER" />
+    <!-- License Agreement (optional) -->
+    <!-- <WixVariable Id="WixUILicenseRtf" Value="License.rtf" /> -->
+  </Product>
+  <Fragment>
+    <Directory Id="TARGETDIR" Name="SourceDir">
+      <Directory Id="ProgramFilesFolder">
+        <Directory Id="INSTALLFOLDER" Name="Cangjie" />
+      </Directory>
+    </Directory>
+  </Fragment>
+  <Fragment>
+    <!-- Make sure to include the ID attribute -->
+    <ComponentGroup Id="ProductComponents">
+      <Component Id="CangjieRootFiles" Guid="f24f2035-4f1f-4275-a599-12834b6043d6" Directory="INSTALLFOLDER">
+        <File Id="envsetup_bat" Source=".\temp\cangjie\envsetup.bat" KeyPath="yes" />
+        <File Id="envsetup_ps1" Source=".\temp\cangjie\envsetup.ps1" />
+        <File Id="envsetup_sh" Source=".\temp\cangjie\envsetup.sh" />
+      </Component>
+      <Component Id="Id17eca9ff8eb844cabaea34d4c84332a8" Guid="76690f02-d5ca-4760-b73d-2f49553468e1" Directory="tools_configDir">
+        <File Id="Idfee56fec3c604f72bf131d4e90097f60" Source=".\temp\cangjie\tools\config\cangjie-format.toml" KeyPath="yes" />
+      </Component>
+      <Component Id="Id22b64fc3b6cb4519b86bd9c86568fac8" Guid="d482690b-5f7c-4aa4-96c3-92b218f714f3" Directory="third_party_llvm_libDir">
+        <File Id="Id7fb65285e74e43e3a360be29bf45b7a5" Source=".\temp\cangjie\third_party\llvm\lib\liblldb.dll.a" KeyPath="yes" />
+      </Component>
+      <Component Id="Ide4d88c1b13a743569baea657192540c5" Guid="8dbf8e17-05a1-4ad4-919e-ccd77cbd9eef" Directory="modules_windows_x86_64_llvm_cryptoDir">
+        <File Id="Idb6bf58b3b5e249bdb7786adcf3831531" Source=".\temp\cangjie\modules\windows_x86_64_llvm\crypto\crypto.crypto.bchir2" KeyPath="yes" />
+        <File Id="Idfa765d3be9a742fc898b71806c8a273f" Source=".\temp\cangjie\modules\windows_x86_64_llvm\crypto\crypto.crypto.cjo" />
+        <File Id="Id956e6a07598d4c61ac7e05bc1a084507" Source=".\temp\cangjie\modules\windows_x86_64_llvm\crypto\crypto.crypto.full.bchir2" />
+        <File Id="Id9cc2bfc36c814f92a38d96603fbf21e2" Source=".\temp\cangjie\modules\windows_x86_64_llvm\crypto\crypto.digest.bchir2" />
+        <File Id="Id4e17715950024b4289312d3d89ea92aa" Source=".\temp\cangjie\modules\windows_x86_64_llvm\crypto\crypto.digest.cjo" />
+        <File Id="Id7aee8a76d9184ee682c5af2febf10298" Source=".\temp\cangjie\modules\windows_x86_64_llvm\crypto\crypto.digest.full.bchir2" />
+        <File Id="Id4b3874e32b6a4f24a81609651edd7fe3" Source=".\temp\cangjie\modules\windows_x86_64_llvm\crypto\crypto.keys.bchir2" />
+        <File Id="Id2c952591c0614507a99e4c3e75029e66" Source=".\temp\cangjie\modules\windows_x86_64_llvm\crypto\crypto.keys.cjo" />
+        <File Id="Id356d3686c0224623b539fdadeb96ea5a" Source=".\temp\cangjie\modules\windows_x86_64_llvm\crypto\crypto.keys.full.bchir2" />
+        <File Id="Id1a46dd739a624e1897bd211c343ac8ba" Source=".\temp\cangjie\modules\windows_x86_64_llvm\crypto\crypto.x509.bchir2" />
+        <File Id="Id568f5934a9fe41428e78f3064854cbe6" Source=".\temp\cangjie\modules\windows_x86_64_llvm\crypto\crypto.x509.cjo" />
+        <File Id="Id28410e3f976a4999b3e22f1ac3e68c42" Source=".\temp\cangjie\modules\windows_x86_64_llvm\crypto\crypto.x509.full.bchir2" />
+      </Component>
+      <Component Id="Id1be9fdcadbcd4dc4b20b138bd7480258" Guid="d2dad372-7501-490f-bc65-f19f0512d909" Directory="modules_windows_x86_64_llvm_compressDir">
+        <File Id="Id08ffe45380954027a28bccd1c7905f76" Source=".\temp\cangjie\modules\windows_x86_64_llvm\compress\compress.zlib.bchir2" KeyPath="yes" />
+        <File Id="Ide92f422d010641f2b8dda33001e1ef9e" Source=".\temp\cangjie\modules\windows_x86_64_llvm\compress\compress.zlib.cjo" />
+        <File Id="Id95c9f2d579304d0aae11a72c42185d64" Source=".\temp\cangjie\modules\windows_x86_64_llvm\compress\compress.zlib.full.bchir2" />
+      </Component>
+      <Component Id="Id2823b1e3d5224031b27feb6fc5f6caa0" Guid="54274791-1915-407a-b026-d41014329117" Directory="modules_windows_x86_64_llvm_stdDir">
+        <File Id="Id5b7dec068a9f4b20a02bbe82bf969f5f" Source=".\temp\cangjie\modules\windows_x86_64_llvm\std\std.argopt.bchir2" KeyPath="yes" />
+        <File Id="Idd95c27f8fd444e70bc1df6e523462b9e" Source=".\temp\cangjie\modules\windows_x86_64_llvm\std\std.argopt.cjo" />
+        <File Id="Id06614477bf62426692b63110262d6a10" Source=".\temp\cangjie\modules\windows_x86_64_llvm\std\std.argopt.full.bchir2" />
+        <File Id="Id63bf9b50a1b2491f83eda0dcd2915ec9" Source=".\temp\cangjie\modules\windows_x86_64_llvm\std\std.ast.bchir2" />
+        <File Id="Id9486e91944224f2b9463e72ea9ec6c1f" Source=".\temp\cangjie\modules\windows_x86_64_llvm\std\std.ast.cjo" />
+        <File Id="Iddc2e7e1c5bcd4372a025a4de8663ed61" Source=".\temp\cangjie\modules\windows_x86_64_llvm\std\std.ast.full.bchir2" />
+        <File Id="Id8103d5e1354143d69211f930963de234" Source=".\temp\cangjie\modules\windows_x86_64_llvm\std\std.binary.bchir2" />
+        <File Id="Id0204e916231449a6be4add4bd2a1f156" Source=".\temp\cangjie\modules\windows_x86_64_llvm\std\std.binary.cjo" />
+        <File Id="Idf88fae3a83984df7a3f3b5612f3502d0" Source=".\temp\cangjie\modules\windows_x86_64_llvm\std\std.binary.full.bchir2" />
+        <File Id="Id197c65fadf6747d296aacd8cda012058" Source=".\temp\cangjie\modules\windows_x86_64_llvm\std\std.collection.bchir2" />
+        <File Id="Idd987aac8c20a49628039e159f87ef73e" Source=".\temp\cangjie\modules\windows_x86_64_llvm\std\std.collection.cjo" />
+        <File Id="Idcf70630b0557496cacf96754f8a337a8" Source=".\temp\cangjie\modules\windows_x86_64_llvm\std\std.collection.concurrent.bchir2" />
+        <File Id="Idd4a9cf6c8afe48e2900dcd4bfdf52ef0" Source=".\temp\cangjie\modules\windows_x86_64_llvm\std\std.collection.concurrent.cjo" />
+        <File Id="Id4cd0c1a7b6b346078d31748591e10343" Source=".\temp\cangjie\modules\windows_x86_64_llvm\std\std.collection.concurrent.full.bchir2" />
+        <File Id="Id08312886654f427e83cfe7baf8dfb862" Source=".\temp\cangjie\modules\windows_x86_64_llvm\std\std.collection.full.bchir2" />
+        <File Id="Id332b996d9be44d6a994b9931873058c7" Source=".\temp\cangjie\modules\windows_x86_64_llvm\std\std.console.bchir2" />
+        <File Id="Idf36875b37c5b4acda128a44d7b956884" Source=".\temp\cangjie\modules\windows_x86_64_llvm\std\std.console.cjo" />
+        <File Id="Ideb239d5ec5834c71b2c328b5529e8aa8" Source=".\temp\cangjie\modules\windows_x86_64_llvm\std\std.console.full.bchir2" />
+        <File Id="Id2b104b8c782c466aa23dd4281225002e" Source=".\temp\cangjie\modules\windows_x86_64_llvm\std\std.convert.bchir2" />
+        <File Id="Id9fe6d3f80da242e4883a521d0024f033" Source=".\temp\cangjie\modules\windows_x86_64_llvm\std\std.convert.cjo" />
+        <File Id="Id2109435ca9c849f4b4d7cb0b7fba0691" Source=".\temp\cangjie\modules\windows_x86_64_llvm\std\std.convert.full.bchir2" />
+        <File Id="Id46bf8ed12bd64e4e995b1e153d05fa78" Source=".\temp\cangjie\modules\windows_x86_64_llvm\std\std.core.bchir2" />
+        <File Id="Idbb6f7d9e691347229d0c4a11208aaaa6" Source=".\temp\cangjie\modules\windows_x86_64_llvm\std\std.core.cjo" />
+        <File Id="Idb23eab34986d4fbfaa8fe9ebb4fdaeac" Source=".\temp\cangjie\modules\windows_x86_64_llvm\std\std.core.full.bchir2" />
+        <File Id="Id04f72ba6712c48568ee37501163e2a72" Source=".\temp\cangjie\modules\windows_x86_64_llvm\std\std.crypto.cipher.bchir2" />
+        <File Id="Id255894a758a640d7903e96b36faa70c9" Source=".\temp\cangjie\modules\windows_x86_64_llvm\std\std.crypto.cipher.cjo" />
+        <File Id="Id32437e7cdc9c4d2881b363cd69905ad3" Source=".\temp\cangjie\modules\windows_x86_64_llvm\std\std.crypto.cipher.full.bchir2" />
+        <File Id="Id8334f845d09042849fefa4882e458cdc" Source=".\temp\cangjie\modules\windows_x86_64_llvm\std\std.crypto.digest.bchir2" />
+        <File Id="Id704d4753d7b0492181f8c76a16ef6f7f" Source=".\temp\cangjie\modules\windows_x86_64_llvm\std\std.crypto.digest.cjo" />
+        <File Id="Idbafebb124b804317b4ed01470b279c99" Source=".\temp\cangjie\modules\windows_x86_64_llvm\std\std.crypto.digest.full.bchir2" />
+        <File Id="Id01ca8e51509d443db3f712d089529d8a" Source=".\temp\cangjie\modules\windows_x86_64_llvm\std\std.database.sql.bchir2" />
+        <File Id="Idd499c1dc323f4eec88172245abb47335" Source=".\temp\cangjie\modules\windows_x86_64_llvm\std\std.database.sql.cjo" />
+        <File Id="Id4495bdd9d931415dafad66acd6362d52" Source=".\temp\cangjie\modules\windows_x86_64_llvm\std\std.database.sql.full.bchir2" />
+        <File Id="Idf786181815434688906dd554a8e44af4" Source=".\temp\cangjie\modules\windows_x86_64_llvm\std\std.format.bchir2" />
+        <File Id="Id36e93137ecd44ef4917aea3b19907e61" Source=".\temp\cangjie\modules\windows_x86_64_llvm\std\std.format.cjo" />
+        <File Id="Id76519622866948d6b4a24402c32aaff1" Source=".\temp\cangjie\modules\windows_x86_64_llvm\std\std.format.full.bchir2" />
+        <File Id="Id85f1c66412a64ae8b28d18b27b0f3afa" Source=".\temp\cangjie\modules\windows_x86_64_llvm\std\std.fs.bchir2" />
+        <File Id="Id3f2c7f3e354344b6960879443a54c76a" Source=".\temp\cangjie\modules\windows_x86_64_llvm\std\std.fs.cjo" />
+        <File Id="Idd701cf57436943e093d7608ad20a7e44" Source=".\temp\cangjie\modules\windows_x86_64_llvm\std\std.fs.full.bchir2" />
+        <File Id="Id8fda628d5ed34e0692ea9d5583dd4c16" Source=".\temp\cangjie\modules\windows_x86_64_llvm\std\std.io.bchir2" />
+        <File Id="Id40a3708c1f894cad94617099ba026e96" Source=".\temp\cangjie\modules\windows_x86_64_llvm\std\std.io.cjo" />
+        <File Id="Id1f66449148ed41c49291f00c7f4df925" Source=".\temp\cangjie\modules\windows_x86_64_llvm\std\std.io.full.bchir2" />
+        <File Id="Ide68ce27d41034dec9b038fa1c7fcea3f" Source=".\temp\cangjie\modules\windows_x86_64_llvm\std\std.log.bchir2" />
+        <File Id="Id48f1d89febcd4c2aa44885d23ca1cef0" Source=".\temp\cangjie\modules\windows_x86_64_llvm\std\std.log.cjo" />
+        <File Id="Id5783863fc2964f87b94447dd78f079f8" Source=".\temp\cangjie\modules\windows_x86_64_llvm\std\std.log.full.bchir2" />
+        <File Id="Idabc57214fcdc49029c9d675c7a5a0a5d" Source=".\temp\cangjie\modules\windows_x86_64_llvm\std\std.math.bchir2" />
+        <File Id="Id2539e82d28264d1da96afcdafe1dcc74" Source=".\temp\cangjie\modules\windows_x86_64_llvm\std\std.math.cjo" />
+        <File Id="Id25c4f07e2d7e43bd910e055617eab81b" Source=".\temp\cangjie\modules\windows_x86_64_llvm\std\std.math.full.bchir2" />
+        <File Id="Id6e654863fb044149a29c47fc51b8e707" Source=".\temp\cangjie\modules\windows_x86_64_llvm\std\std.math.numeric.bchir2" />
+        <File Id="Ida13594abe2d643b78eb244eb93095a02" Source=".\temp\cangjie\modules\windows_x86_64_llvm\std\std.math.numeric.cjo" />
+        <File Id="Id727f44c9b59b4f1a9779e188cf322c2d" Source=".\temp\cangjie\modules\windows_x86_64_llvm\std\std.math.numeric.full.bchir2" />
+        <File Id="Ide57efc604fa3407cbb530e4f1603001e" Source=".\temp\cangjie\modules\windows_x86_64_llvm\std\std.net.bchir2" />
+        <File Id="Id10e1db0040644cb1ac1378de25120911" Source=".\temp\cangjie\modules\windows_x86_64_llvm\std\std.net.cjo" />
+        <File Id="Id881d3bcc70424c7bac4ce310b554167a" Source=".\temp\cangjie\modules\windows_x86_64_llvm\std\std.net.full.bchir2" />
+        <File Id="Id484e92b69a3b4fe885e882e46d15467f" Source=".\temp\cangjie\modules\windows_x86_64_llvm\std\std.objectpool.bchir2" />
+        <File Id="Idbe98fc0489ae45678b8d08516258e22d" Source=".\temp\cangjie\modules\windows_x86_64_llvm\std\std.objectpool.cjo" />
+        <File Id="Id8c1ccf2f70664cc184221456d2b317b1" Source=".\temp\cangjie\modules\windows_x86_64_llvm\std\std.objectpool.full.bchir2" />
+        <File Id="Ide6ba78aa6d194199b0754db9972e1703" Source=".\temp\cangjie\modules\windows_x86_64_llvm\std\std.os.bchir2" />
+        <File Id="Id76dc91e40e744f67aecd830af76752df" Source=".\temp\cangjie\modules\windows_x86_64_llvm\std\std.os.cjo" />
+        <File Id="Id21d79111e8f0438bb3cba318e8a6e529" Source=".\temp\cangjie\modules\windows_x86_64_llvm\std\std.os.full.bchir2" />
+        <File Id="Id33104f9fbe8249b1b4a062f555a6198f" Source=".\temp\cangjie\modules\windows_x86_64_llvm\std\std.os.posix.bchir2" />
+        <File Id="Id787f2e159e3d454c84cbd7dbf4e4ff9c" Source=".\temp\cangjie\modules\windows_x86_64_llvm\std\std.os.posix.cjo" />
+        <File Id="Ided5ef5a48ffa4d29a8f07d90dc13ed23" Source=".\temp\cangjie\modules\windows_x86_64_llvm\std\std.os.posix.full.bchir2" />
+        <File Id="Idca4c29fa14fb4d4a8b23ce323af80e57" Source=".\temp\cangjie\modules\windows_x86_64_llvm\std\std.os.process.bchir2" />
+        <File Id="Idbe1adcd6b54248989709f04eed3d1692" Source=".\temp\cangjie\modules\windows_x86_64_llvm\std\std.os.process.cjo" />
+        <File Id="Idadb443d35191499186c264666733bc4b" Source=".\temp\cangjie\modules\windows_x86_64_llvm\std\std.os.process.full.bchir2" />
+        <File Id="Ida30d1721c9f14e05bd66b99fa01e530b" Source=".\temp\cangjie\modules\windows_x86_64_llvm\std\std.overflow.bchir2" />
+        <File Id="Id91773e425d944fac82d27996ecff07e7" Source=".\temp\cangjie\modules\windows_x86_64_llvm\std\std.overflow.cjo" />
+        <File Id="Id9703bd9a8a624598ba51919f37b0115b" Source=".\temp\cangjie\modules\windows_x86_64_llvm\std\std.overflow.full.bchir2" />
+        <File Id="Idad2b375e8aa04b2bbbdfbd52035a7e87" Source=".\temp\cangjie\modules\windows_x86_64_llvm\std\std.random.bchir2" />
+        <File Id="Ide4bfea52042447a5b0b2dcd735bcf690" Source=".\temp\cangjie\modules\windows_x86_64_llvm\std\std.random.cjo" />
+        <File Id="Id4d65c108d9c44db4adc1e5499d058417" Source=".\temp\cangjie\modules\windows_x86_64_llvm\std\std.random.full.bchir2" />
+        <File Id="Id1df890cda89c43c08d6e723d8113ddf5" Source=".\temp\cangjie\modules\windows_x86_64_llvm\std\std.reflect.bchir2" />
+        <File Id="Idb5f3ff9cd9e74ed68bb72a66a232b269" Source=".\temp\cangjie\modules\windows_x86_64_llvm\std\std.reflect.cjo" />
+        <File Id="Id3455f213be1047e0aad2b4a6628d222a" Source=".\temp\cangjie\modules\windows_x86_64_llvm\std\std.reflect.full.bchir2" />
+        <File Id="Id8a9eb48779db4248a4cec5ba5370941d" Source=".\temp\cangjie\modules\windows_x86_64_llvm\std\std.regex.bchir2" />
+        <File Id="Id0118d5783ef941e18f5169f2602ae939" Source=".\temp\cangjie\modules\windows_x86_64_llvm\std\std.regex.cjo" />
+        <File Id="Idf85b8491738e4b918051ce8d9e4f8448" Source=".\temp\cangjie\modules\windows_x86_64_llvm\std\std.regex.full.bchir2" />
+        <File Id="Id00718b2cbf6c4f0983e2cd78b725f6e4" Source=".\temp\cangjie\modules\windows_x86_64_llvm\std\std.runtime.bchir2" />
+        <File Id="Id18fdcb1bd1044fe1b30936eea6308849" Source=".\temp\cangjie\modules\windows_x86_64_llvm\std\std.runtime.cjo" />
+        <File Id="Id026215e117a9468d8e0a72160f4fa4b4" Source=".\temp\cangjie\modules\windows_x86_64_llvm\std\std.runtime.full.bchir2" />
+        <File Id="Idbec15d4409ec4aa78c3411d646b30207" Source=".\temp\cangjie\modules\windows_x86_64_llvm\std\std.socket.bchir2" />
+        <File Id="Idc5e800ea697249f8bd3392e494321a68" Source=".\temp\cangjie\modules\windows_x86_64_llvm\std\std.socket.cjo" />
+        <File Id="Id69f5bf6bdcf54f36b3f54a91c2de4efb" Source=".\temp\cangjie\modules\windows_x86_64_llvm\std\std.socket.full.bchir2" />
+        <File Id="Id4c415af7005a453f8eab2b8cbf0def94" Source=".\temp\cangjie\modules\windows_x86_64_llvm\std\std.sort.bchir2" />
+        <File Id="Id95447ada92774d84af76d70be2646052" Source=".\temp\cangjie\modules\windows_x86_64_llvm\std\std.sort.cjo" />
+        <File Id="Ida301aabadfb94f7da183fab7d721426f" Source=".\temp\cangjie\modules\windows_x86_64_llvm\std\std.sort.full.bchir2" />
+        <File Id="Id990f79ba655348f6ba33d67b642ff274" Source=".\temp\cangjie\modules\windows_x86_64_llvm\std\std.sync.bchir2" />
+        <File Id="Id1d00942ade31451ea7628b428d36826a" Source=".\temp\cangjie\modules\windows_x86_64_llvm\std\std.sync.cjo" />
+        <File Id="Id79976a2a1a3647aa82dbe3459d1028d7" Source=".\temp\cangjie\modules\windows_x86_64_llvm\std\std.sync.full.bchir2" />
+        <File Id="Idd0ffb9ed02f7461786bba3f2d006e867" Source=".\temp\cangjie\modules\windows_x86_64_llvm\std\std.time.bchir2" />
+        <File Id="Id2c10c4027743435b86f98c86da756a11" Source=".\temp\cangjie\modules\windows_x86_64_llvm\std\std.time.cjo" />
+        <File Id="Id2a12e1d2d6294ca0a23d1005fc6bc3f9" Source=".\temp\cangjie\modules\windows_x86_64_llvm\std\std.time.full.bchir2" />
+        <File Id="Idb4010283edb24e69809f707c8799d7d1" Source=".\temp\cangjie\modules\windows_x86_64_llvm\std\std.unicode.bchir2" />
+        <File Id="Id09aed7552db943ae9ccc67151b454681" Source=".\temp\cangjie\modules\windows_x86_64_llvm\std\std.unicode.cjo" />
+        <File Id="Id6fc5245f96a745b4964da490b90c31e8" Source=".\temp\cangjie\modules\windows_x86_64_llvm\std\std.unicode.full.bchir2" />
+        <File Id="Idf8e0636a5422482099c14d33d073e197" Source=".\temp\cangjie\modules\windows_x86_64_llvm\std\std.unittest.bchir2" />
+        <File Id="Ide0153f9b000c4480ac237b89e39e4904" Source=".\temp\cangjie\modules\windows_x86_64_llvm\std\std.unittest.cjo" />
+        <File Id="Ida45227d212b9403985d8a7dd53990bbc" Source=".\temp\cangjie\modules\windows_x86_64_llvm\std\std.unittest.common.bchir2" />
+        <File Id="Id0c4ed26901cb4ca087d7fc8734e64762" Source=".\temp\cangjie\modules\windows_x86_64_llvm\std\std.unittest.common.cjo" />
+        <File Id="Idc1df5871712345eaba8aa7100068b39e" Source=".\temp\cangjie\modules\windows_x86_64_llvm\std\std.unittest.common.full.bchir2" />
+        <File Id="Id6f2e2a361b2d40cdaccb99f472f4c653" Source=".\temp\cangjie\modules\windows_x86_64_llvm\std\std.unittest.diff.bchir2" />
+        <File Id="Id68c92ca03956481c8f13411de7d54409" Source=".\temp\cangjie\modules\windows_x86_64_llvm\std\std.unittest.diff.cjo" />
+        <File Id="Id8b421fdc0f864efa9b8c74e4e1d6d546" Source=".\temp\cangjie\modules\windows_x86_64_llvm\std\std.unittest.diff.full.bchir2" />
+        <File Id="Idd15dbfdfa91e4921966c1e23fcd0a512" Source=".\temp\cangjie\modules\windows_x86_64_llvm\std\std.unittest.full.bchir2" />
+        <File Id="Iddc787e123de7446eaf3b2d6070273c8c" Source=".\temp\cangjie\modules\windows_x86_64_llvm\std\std.unittest.mock.bchir2" />
+        <File Id="Idf6b9b6ba97bc4cfcb804377f76438c6d" Source=".\temp\cangjie\modules\windows_x86_64_llvm\std\std.unittest.mock.cjo" />
+        <File Id="Id360cf47f457944f3b92637ed76f1bdef" Source=".\temp\cangjie\modules\windows_x86_64_llvm\std\std.unittest.mock.full.bchir2" />
+        <File Id="Id1b1932cbbe9140cf9e5d428d0f5918ec" Source=".\temp\cangjie\modules\windows_x86_64_llvm\std\std.unittest.mock.internal.bchir2" />
+        <File Id="Iddcb3e85f107e4f718aa8c15e59febae0" Source=".\temp\cangjie\modules\windows_x86_64_llvm\std\std.unittest.mock.internal.cjo" />
+        <File Id="Id83b61cb8713b49e5bb154b12de41e9cd" Source=".\temp\cangjie\modules\windows_x86_64_llvm\std\std.unittest.mock.internal.full.bchir2" />
+        <File Id="Ida378f9b892db439e93065d2ec29eb492" Source=".\temp\cangjie\modules\windows_x86_64_llvm\std\std.unittest.mock.mockmacro.bchir2" />
+        <File Id="Ided66dd391d2140c6b2a2a05149fd5628" Source=".\temp\cangjie\modules\windows_x86_64_llvm\std\std.unittest.mock.mockmacro.cjo" />
+        <File Id="Idfa79a900d1c147a0b49f76a7a8286d18" Source=".\temp\cangjie\modules\windows_x86_64_llvm\std\std.unittest.mock.mockmacro.full.bchir2" />
+        <File Id="Idda61486ac54949be90653f68db409b73" Source=".\temp\cangjie\modules\windows_x86_64_llvm\std\std.unittest.prop_test.bchir2" />
+        <File Id="Id456cf54d6aca412dbdc2353636893c2b" Source=".\temp\cangjie\modules\windows_x86_64_llvm\std\std.unittest.prop_test.cjo" />
+        <File Id="Idcf3a33f7e0f1438f82b21b5cb7f370b3" Source=".\temp\cangjie\modules\windows_x86_64_llvm\std\std.unittest.prop_test.full.bchir2" />
+        <File Id="Idacaa95f6fe03413b86922cbc8f3afdb9" Source=".\temp\cangjie\modules\windows_x86_64_llvm\std\std.unittest.testmacro.bchir2" />
+        <File Id="Id3a4f6f90414e4503b811d95ad1003276" Source=".\temp\cangjie\modules\windows_x86_64_llvm\std\std.unittest.testmacro.cjo" />
+        <File Id="Idcf43a8f3c7d64f2591a9acbe1b309529" Source=".\temp\cangjie\modules\windows_x86_64_llvm\std\std.unittest.testmacro.full.bchir2" />
+      </Component>
+      <Component Id="Ida5a77b74174440f584b1232821a734ab" Guid="b8083df4-11e8-4c3d-b59b-74aeae1b0906" Directory="modules_windows_x86_64_llvm_serializationDir">
+        <File Id="Id83279532041e4f0c8c321fcd9ff96e50" Source=".\temp\cangjie\modules\windows_x86_64_llvm\serialization\serialization.serialization.bchir2" KeyPath="yes" />
+        <File Id="Id257cec793258429b805aeb3391224c9f" Source=".\temp\cangjie\modules\windows_x86_64_llvm\serialization\serialization.serialization.cjo" />
+        <File Id="Id1a7568ff872746978cbf102722aa3ff4" Source=".\temp\cangjie\modules\windows_x86_64_llvm\serialization\serialization.serialization.full.bchir2" />
+      </Component>
+      <Component Id="Idb547e18e920a41f4802e53724c08807f" Guid="e5f572cb-1b31-43b2-b322-900bb49c4605" Directory="third_party_llvmDir">
+        <CreateFolder />
+      </Component>
+      <Component Id="Id2a304c95e678422ca1b8532b67b0a44e" Guid="41b2795e-13c9-4b63-839e-1fcceca237b1" Directory="third_party_llvm_binDir">
+        <File Id="Id10039d4268ce448e83336c4b476ebe41" Source=".\temp\cangjie\third_party\llvm\bin\ld.lld.exe" KeyPath="yes" />
+        <File Id="Idb465f9e93f8e4c3e92d7fe73c3163c7b" Source=".\temp\cangjie\third_party\llvm\bin\ld64.lld.exe" />
+        <File Id="Id8a59634831ef4475867c667b61b4d5d7" Source=".\temp\cangjie\third_party\llvm\bin\libclang-cpp.dll" />
+        <File Id="Id996b3595b06c4c9ab5c57fd199016892" Source=".\temp\cangjie\third_party\llvm\bin\libclang.dll" />
+        <File Id="Id32eaa68ffa18462e9f2ac2f5ca9d2904" Source=".\temp\cangjie\third_party\llvm\bin\libgcc_s_seh-1.dll" />
+        <File Id="Id23196e32063b47ffaddf86a250de4464" Source=".\temp\cangjie\third_party\llvm\bin\liblldb.dll" />
+        <File Id="Id90d772fc56b0414f8180ef124ac31d20" Source=".\temp\cangjie\third_party\llvm\bin\libllvm-15.dll" />
+        <File Id="Ida2cae047295949919c214c262f5f9402" Source=".\temp\cangjie\third_party\llvm\bin\liblto.dll" />
+        <File Id="Id54aa646e7c6d432c8fca7633a5e62368" Source=".\temp\cangjie\third_party\llvm\bin\libsecurec.dll" />
+        <File Id="Id826ed403d6204989b3922c9ee4abd13f" Source=".\temp\cangjie\third_party\llvm\bin\libssp-0.dll" />
+        <File Id="Ide6a695cc0d964b93a9b00f22598ff2e7" Source=".\temp\cangjie\third_party\llvm\bin\libstdc++-6.dll" />
+        <File Id="Id159df12bedf548e4bcd23961f298fc1c" Source=".\temp\cangjie\third_party\llvm\bin\libwinpthread-1.dll" />
+        <File Id="Idd7f38bd41ccc4541a0f2ef8571593846" Source=".\temp\cangjie\third_party\llvm\bin\llc.exe" />
+        <File Id="Id780ad96ec43e492cad252372baf1ef3f" Source=".\temp\cangjie\third_party\llvm\bin\lld-link.exe" />
+        <File Id="Id7820747fc16d4e5197c0e29c5eddd249" Source=".\temp\cangjie\third_party\llvm\bin\lld.exe" />
+        <File Id="Idbbf3ad0347b6487ca64a7fff6f02bc0e" Source=".\temp\cangjie\third_party\llvm\bin\lldb-argdumper.exe" />
+        <File Id="Id2296d6cd056e402fbf5ce0ae3b6c9a05" Source=".\temp\cangjie\third_party\llvm\bin\lldb-instr.exe" />
+        <File Id="Id64f994e402ec4b6e80d1d61e7e62bd8c" Source=".\temp\cangjie\third_party\llvm\bin\lldb-server.exe" />
+        <File Id="Id4df920d957ac40be90a666ce46fb5a2a" Source=".\temp\cangjie\third_party\llvm\bin\lldb-vscode.exe" />
+        <File Id="Id2c636a91e7134854abc335505570d482" Source=".\temp\cangjie\third_party\llvm\bin\lldb.exe" />
+        <File Id="Id09a0f91b3e084b6f8b6ab766f99c7007" Source=".\temp\cangjie\third_party\llvm\bin\lli.exe" />
+        <File Id="Id1c25d6d853c142aa9393ec5d0def95ab" Source=".\temp\cangjie\third_party\llvm\bin\llvm-addr2line.exe" />
+        <File Id="Idc3863ea6a5d34757bff95c5837023eff" Source=".\temp\cangjie\third_party\llvm\bin\llvm-ar.exe" />
+        <File Id="Id700bff0d52a2465e9b47b6176595d4ed" Source=".\temp\cangjie\third_party\llvm\bin\llvm-as.exe" />
+        <File Id="Idc439a550e0bc45ffb2d692aaadd82b51" Source=".\temp\cangjie\third_party\llvm\bin\llvm-cov.exe" />
+        <File Id="Ide63ad90b1da0492eadf961b3b1dbef32" Source=".\temp\cangjie\third_party\llvm\bin\llvm-dis.exe" />
+        <File Id="Idac9ca22645714939b61ffb987b3f28ea" Source=".\temp\cangjie\third_party\llvm\bin\llvm-link.exe" />
+        <File Id="Idbabfacba0337425ba700ec69cdc90a4d" Source=".\temp\cangjie\third_party\llvm\bin\llvm-lto.exe" />
+        <File Id="Ida63fc861ff82434bbd9da56ca571865c" Source=".\temp\cangjie\third_party\llvm\bin\llvm-lto2.exe" />
+        <File Id="Idd53ebeb0360a4b08b4902da1a20006c3" Source=".\temp\cangjie\third_party\llvm\bin\llvm-objcopy.exe" />
+        <File Id="Id63e60062e8e94e7ab2858249c8027ef7" Source=".\temp\cangjie\third_party\llvm\bin\llvm-objdump.exe" />
+        <File Id="Idf73963df0eef4a94adeea67d48c14ce8" Source=".\temp\cangjie\third_party\llvm\bin\llvm-otool.exe" />
+        <File Id="Id4f2cb74a72554621b2b0268317310651" Source=".\temp\cangjie\third_party\llvm\bin\llvm-profdata.exe" />
+        <File Id="Id90088c2d0ad044bdb745bafc5b5e243d" Source=".\temp\cangjie\third_party\llvm\bin\llvm-profgen.exe" />
+        <File Id="Id066c2e7a642e41868eb9cf02c267c552" Source=".\temp\cangjie\third_party\llvm\bin\llvm-symbolizer.exe" />
+        <File Id="Id70f24381ea0a4d849a59a73237eea718" Source=".\temp\cangjie\third_party\llvm\bin\opt.exe" />
+      </Component>
+      <Component Id="Idbfc2216514bd4acb8dc2e65512248d1f" Guid="924650e6-dd37-42c6-b0b3-52341d24250e" Directory="modules_windows_x86_64_llvm_logDir">
+        <File Id="Ida6605969ae584ec4b46bfef5425959da" Source=".\temp\cangjie\modules\windows_x86_64_llvm\log\log.bchir2" KeyPath="yes" />
+        <File Id="Idcd07cf16e2344fd3a048bf2908a995c9" Source=".\temp\cangjie\modules\windows_x86_64_llvm\log\log.cjo" />
+        <File Id="Idc714019837e24cbdaa8ac73885a4b341" Source=".\temp\cangjie\modules\windows_x86_64_llvm\log\log.full.bchir2" />
+      </Component>
+      <Component Id="Id5f41e9d15ef24015b789e16e73c3cd26" Guid="196694bc-82fe-45e5-88cd-4d39ebd32009" Directory="third_party_mingwDir">
+        <CreateFolder />
+      </Component>
+      <Component Id="Id82cb891b86b646cc81cccb3fff73ce1c" Guid="04617cf3-19f6-40e1-85b8-bf8d8062c556" Directory="modules_windows_x86_64_llvmDir">
+        <CreateFolder />
+      </Component>
+      <Component Id="Idbe3e81ca536f4d7da210052eb271a4ad" Guid="0ae0ae77-5710-4e74-a22e-0ab471ef26b2" Directory="tools_libDir">
+        <File Id="Id105043f27a694d20aa269b790cf8258c" Source=".\temp\cangjie\tools\lib\libcangjie-frontend.dll.a" KeyPath="yes" />
+        <File Id="Id46e93787c71f4782abe4fd0e6116c286" Source=".\temp\cangjie\tools\lib\libcangjie-lsp.dll.a" />
+      </Component>
+      <Component Id="Id55927e468e8f4c569d31a61deac90f64" Guid="475581ff-6f1d-463b-a665-14a105ed6a20" Directory="modules_windows_x86_64_llvm_encodingDir">
+        <File Id="Id2397d6b233b84ae0aa40da46facc0171" Source=".\temp\cangjie\modules\windows_x86_64_llvm\encoding\encoding.base64.bchir2" KeyPath="yes" />
+        <File Id="Id61bad4c8541b4b288fb7c528883baf73" Source=".\temp\cangjie\modules\windows_x86_64_llvm\encoding\encoding.base64.cjo" />
+        <File Id="Id276f48793aed41b2967a60b46df8305c" Source=".\temp\cangjie\modules\windows_x86_64_llvm\encoding\encoding.base64.full.bchir2" />
+        <File Id="Id4bebe929abcf4f8cb174d3905b11a81f" Source=".\temp\cangjie\modules\windows_x86_64_llvm\encoding\encoding.hex.bchir2" />
+        <File Id="Id27f194b22c6f44ce88d7f1aa13b1ed91" Source=".\temp\cangjie\modules\windows_x86_64_llvm\encoding\encoding.hex.cjo" />
+        <File Id="Id85d23a99bac44f168e35893845eecf68" Source=".\temp\cangjie\modules\windows_x86_64_llvm\encoding\encoding.hex.full.bchir2" />
+        <File Id="Id3add284c78c349d6bd48a5d2afa8f011" Source=".\temp\cangjie\modules\windows_x86_64_llvm\encoding\encoding.json.bchir2" />
+        <File Id="Id613d1a097c3e48ba9d3010beb91d25ed" Source=".\temp\cangjie\modules\windows_x86_64_llvm\encoding\encoding.json.cjo" />
+        <File Id="Ida045506c990e43ac9639384a69024dbf" Source=".\temp\cangjie\modules\windows_x86_64_llvm\encoding\encoding.json.full.bchir2" />
+        <File Id="Idf7f3f1f197c744c895256594da22c37e" Source=".\temp\cangjie\modules\windows_x86_64_llvm\encoding\encoding.json.stream.bchir2" />
+        <File Id="Idfc2b387d36f24184a704c9dd2e45b626" Source=".\temp\cangjie\modules\windows_x86_64_llvm\encoding\encoding.json.stream.cjo" />
+        <File Id="Idfefd8aa73de34110893cc594f81e1862" Source=".\temp\cangjie\modules\windows_x86_64_llvm\encoding\encoding.json.stream.full.bchir2" />
+        <File Id="Id8cdf2ad2209048a180025117ca92d83f" Source=".\temp\cangjie\modules\windows_x86_64_llvm\encoding\encoding.url.bchir2" />
+        <File Id="Idf9841395b9d94496b05f195ee4638974" Source=".\temp\cangjie\modules\windows_x86_64_llvm\encoding\encoding.url.cjo" />
+        <File Id="Id73cabc21e06d47288066141494e5b7da" Source=".\temp\cangjie\modules\windows_x86_64_llvm\encoding\encoding.url.full.bchir2" />
+      </Component>
+      <Component Id="Id15a9152984c24fa9abd4cee7169df002" Guid="5f29d73e-5327-4079-8017-9e6cd5789708" Directory="tools_binDir">
+        <File Id="Ida771301cb1884eedb84053fc37076754" Source=".\temp\cangjie\tools\bin\cjcov.exe" KeyPath="yes" />
+        <File Id="Idebcf6a8bf1d94fea9b39146e9d5e5576" Source=".\temp\cangjie\tools\bin\cjdb.exe" />
+        <File Id="Idbdb1f3c3eb6241cdaa6661129e2cfde9" Source=".\temp\cangjie\tools\bin\cjfmt.exe" />
+        <File Id="Idd7434da14ede466689e9eba373bdd744" Source=".\temp\cangjie\tools\bin\cjpm.exe" />
+        <File Id="Id9b81a41e8f4d4bb88d5bdde01a935c60" Source=".\temp\cangjie\tools\bin\cjtrace-recover.exe" />
+        <File Id="Id6c1618a191de40b6a67849f565874603" Source=".\temp\cangjie\tools\bin\libcangjie-frontend.dll" />
+        <File Id="Id94dfdd68f1014398a5cba32170f8a55a" Source=".\temp\cangjie\tools\bin\libcangjie-lsp.dll" />
+        <File Id="Id58cc1a59f7d3406c80a6046eaa3d044f" Source=".\temp\cangjie\tools\bin\libclang-cpp.dll" />
+        <File Id="Id2ab7b217d8f744b1bcd0244935e7fcdb" Source=".\temp\cangjie\tools\bin\libclang.dll" />
+        <File Id="Ida874038911424f5c9de64bc13b2d5e99" Source=".\temp\cangjie\tools\bin\libgcc_s_seh-1.dll" />
+        <File Id="Id63c216d1c0be4ba3a36e35fde5db0794" Source=".\temp\cangjie\tools\bin\liblldb.dll" />
+        <File Id="Id0d69a91c83034338aabe1605410067df" Source=".\temp\cangjie\tools\bin\libllvm-15.dll" />
+        <File Id="Id219299ac389643f69c6eee0f2d8be6f3" Source=".\temp\cangjie\tools\bin\liblto.dll" />
+        <File Id="Id75df49c2ff9c4cb9a03580c95913063f" Source=".\temp\cangjie\tools\bin\libssp-0.dll" />
+        <File Id="Id3628b8c81d994becb2f15e97bc059771" Source=".\temp\cangjie\tools\bin\libstdc++-6.dll" />
+        <File Id="Idd7bf4cf0898b40e0ae04e3984759308a" Source=".\temp\cangjie\tools\bin\libwinpthread-1.dll" />
+        <File Id="Idd00beda2d09d4026a5796d5222a47d22" Source=".\temp\cangjie\tools\bin\lspmacroserver.exe" />
+        <File Id="Id9b09f0a3e2f94d84b3d77edcee2eabcb" Source=".\temp\cangjie\tools\bin\lspserver.exe" />
+      </Component>
+      <Component Id="Id6a98ca36a9294deb8262974178601eb3" Guid="3940c71d-091d-4b80-a23c-71ded74efdba" Directory="runtimeDir">
+        <File Id="Ide53693cc48c3486495b524167a6ca25d" Source=".\temp\cangjie\runtime\envsetup.bat" KeyPath="yes" />
+        <File Id="Idc253ee0b54d24b4c8b1286d59d15a1e3" Source=".\temp\cangjie\runtime\envsetup.ps1" />
+        <File Id="Id69b6f44c5e074acab0c82bd3afad83be" Source=".\temp\cangjie\runtime\envsetup.sh" />
+      </Component>
+      <Component Id="Ide50c946df83c48d1af7ba8af6ba662db" Guid="6ad54f58-4313-446e-a1fc-f645c27adc31" Directory="runtime_libDir">
+        <CreateFolder />
+      </Component>
+      <Component Id="Idad2cf748df7541eeb4eef8338b80448b" Guid="8c0b96d0-545f-4286-a9ca-ae7bb5f56618" Directory="third_partyDir">
+        <CreateFolder />
+      </Component>
+      <Component Id="Id478aa255e0b14b8f93a439305187f070" Guid="7afaa0b8-94bf-4495-a873-0b6d66378548" Directory="third_party_mingw_binDir">
+        <File Id="Iddf3a508c2ca440d9bc8d1be6fe29b7a7" Source=".\temp\cangjie\third_party\mingw\bin\ar.exe" KeyPath="yes" />
+        <File Id="Idd8986f8e5aeb42378af8933a3f966a90" Source=".\temp\cangjie\third_party\mingw\bin\ld.exe" />
+      </Component>
+      <Component Id="Id3cd9f3da4b4f475c906cdb11dea59c40" Guid="8988f1eb-ded6-424e-821b-8b3e5a96b9f6" Directory="binDir">
+        <File Id="Id3d08eaaf73c545f0a3c72f8345997b87" Source=".\temp\cangjie\bin\cjc-frontend.exe" KeyPath="yes" />
+        <File Id="Id6b9aad8ecf7c49ccad5e12b5a68f9928" Source=".\temp\cangjie\bin\cjc.exe" />
+        <File Id="Ida1ed9dbf4865438c83af5fc153d27671" Source=".\temp\cangjie\bin\libcangjie-lsp.dll" />
+      </Component>
+      <Component Id="Idc6cab20a18dc4a63aff70ced59601cc8" Guid="85840ee5-2027-4a7c-b927-981c1002e865" Directory="toolsDir">
+        <CreateFolder />
+      </Component>
+      <Component Id="Iddba7115204b84f7181764eb08ae0c7e7" Guid="9d6fd94d-cc80-48b6-aa28-e2c63b431233" Directory="modules_windows_x86_64_llvm_numericDir">
+        <File Id="Id854fbc19809e4aac98c3b8b29d727948" Source=".\temp\cangjie\modules\windows_x86_64_llvm\numeric\numeric.bigint.bchir2" KeyPath="yes" />
+        <File Id="Id58e2eb5ae128453b9527b5e75a7b65d2" Source=".\temp\cangjie\modules\windows_x86_64_llvm\numeric\numeric.bigint.cjo" />
+        <File Id="Id2be04e69e4d54f1981c77203b3e13bf9" Source=".\temp\cangjie\modules\windows_x86_64_llvm\numeric\numeric.bigint.full.bchir2" />
+      </Component>
+      <Component Id="Id6b91700024044b72a30588fdd7466e2c" Guid="7e78f8cf-804d-4293-88ff-968c6ff61bfe" Directory="lib_windows_x86_64_llvmDir">
+        <File Id="Id206a8e7d234a4b018513742fdbc520c2" Source=".\temp\cangjie\lib\windows_x86_64_llvm\cjld.lds" KeyPath="yes" />
+        <File Id="Idd3201c9003b34b6e86cefc67f057169b" Source=".\temp\cangjie\lib\windows_x86_64_llvm\cjld.shared.lds" />
+        <File Id="Idaa5a4b4aef2349faaca450c60ecd4c71" Source=".\temp\cangjie\lib\windows_x86_64_llvm\cjstart.o" />
+        <File Id="Id847fa8b328cf476b86d3fbc63bcf6160" Source=".\temp\cangjie\lib\windows_x86_64_llvm\cld.lds" />
+        <File Id="Iddf7f9e946243428797df526d9c7e0867" Source=".\temp\cangjie\lib\windows_x86_64_llvm\libcangjie-compress-zlib.a" />
+        <File Id="Idc57c9a7c79944c76ae6bd9693e473e45" Source=".\temp\cangjie\lib\windows_x86_64_llvm\libcangjie-compress-zlibffi.a" />
+        <File Id="Id18fbc2bf4bef4c69b9416793e6710d9c" Source=".\temp\cangjie\lib\windows_x86_64_llvm\libcangjie-crypto-crypto.a" />
+        <File Id="Id490a67db5a2b4dd088a4d1632321b8c9" Source=".\temp\cangjie\lib\windows_x86_64_llvm\libcangjie-crypto-cryptoffi.a" />
+        <File Id="Id3d916c8b5cf74c76afbf0c37df114d8e" Source=".\temp\cangjie\lib\windows_x86_64_llvm\libcangjie-crypto-digest.a" />
+        <File Id="Id0e5f7771f47a482cb1c21e620d87620c" Source=".\temp\cangjie\lib\windows_x86_64_llvm\libcangjie-crypto-keys.a" />
+        <File Id="Id1cfd544b9c054fa79ccfb319d20994d0" Source=".\temp\cangjie\lib\windows_x86_64_llvm\libcangjie-crypto-keysffi.a" />
+        <File Id="Id19ac14a4a363453dac3431dbdbc0bd6b" Source=".\temp\cangjie\lib\windows_x86_64_llvm\libcangjie-crypto-x509.a" />
+        <File Id="Id73aa8489e90e468584450cbe08226847" Source=".\temp\cangjie\lib\windows_x86_64_llvm\libcangjie-crypto-x509ffi.a" />
+        <File Id="Idb9762825b0904b6caf1cc5ea7ffb77c3" Source=".\temp\cangjie\lib\windows_x86_64_llvm\libcangjie-dynamicloader-opensslffi.a" />
+        <File Id="Idf74ff9a5bca34883ad01db5092480250" Source=".\temp\cangjie\lib\windows_x86_64_llvm\libcangjie-encoding-base64.a" />
+        <File Id="Id2916a327d0364e2894b83d1ea6bef7b6" Source=".\temp\cangjie\lib\windows_x86_64_llvm\libcangjie-encoding-hex.a" />
+        <File Id="Id03cceab022e44b3aa08385e4a399916a" Source=".\temp\cangjie\lib\windows_x86_64_llvm\libcangjie-encoding-json.a" />
+        <File Id="Id8acd8059bc344ff283f68f8e9fbfdf09" Source=".\temp\cangjie\lib\windows_x86_64_llvm\libcangjie-encoding-json.stream.a" />
+        <File Id="Idc3049224cf434ac1bb8c93d9fecbcdd9" Source=".\temp\cangjie\lib\windows_x86_64_llvm\libcangjie-encoding-json.streamffi.a" />
+        <File Id="Idef4bfe7b2f7944cfb6a6cfc161861bfc" Source=".\temp\cangjie\lib\windows_x86_64_llvm\libcangjie-encoding-jsonffi.a" />
+        <File Id="Idf19cabd1f9234a319df2fb5ef98650fe" Source=".\temp\cangjie\lib\windows_x86_64_llvm\libcangjie-encoding-url.a" />
+        <File Id="Idf277d02818ed43e6bf165f523637e01d" Source=".\temp\cangjie\lib\windows_x86_64_llvm\libcangjie-fuzz-fuzzffi.a" />
+        <File Id="Id978f8de9172e4347a479293faa934d0d" Source=".\temp\cangjie\lib\windows_x86_64_llvm\libcangjie-log.a" />
+        <File Id="Id92fb9d82caf546dca21f1acec958d981" Source=".\temp\cangjie\lib\windows_x86_64_llvm\libcangjie-net-http.a" />
+        <File Id="Id9b28f934037d4094b37118c6861acb53" Source=".\temp\cangjie\lib\windows_x86_64_llvm\libcangjie-net-tls.a" />
+        <File Id="Id829122e493ea4eb88b0a96cc41e1c8b5" Source=".\temp\cangjie\lib\windows_x86_64_llvm\libcangjie-net-tlsffi.a" />
+        <File Id="Ida6b1eb46fedc4e4fac981cd200001004" Source=".\temp\cangjie\lib\windows_x86_64_llvm\libcangjie-numeric-bigint.a" />
+        <File Id="Idedb03546aa6c4ef7ae97bad153b6d484" Source=".\temp\cangjie\lib\windows_x86_64_llvm\libcangjie-serialization-serialization.a" />
+        <File Id="Id2fbeda02ccba4b2db6ecd6c3f4ec986d" Source=".\temp\cangjie\lib\windows_x86_64_llvm\libcangjie-std-argopt.a" />
+        <File Id="Id91533e933ca34fe7afde5edc42f2f8e2" Source=".\temp\cangjie\lib\windows_x86_64_llvm\libcangjie-std-ast.a" />
+        <File Id="Id7a2e5f18d1ae49a5bfac1bef8c580445" Source=".\temp\cangjie\lib\windows_x86_64_llvm\libcangjie-std-astffi.a" />
+        <File Id="Id3352517756e049d1b8f7aabf923dd7f7" Source=".\temp\cangjie\lib\windows_x86_64_llvm\libcangjie-std-binary.a" />
+        <File Id="Ida580fdd9535a4558b029359e98fa6d06" Source=".\temp\cangjie\lib\windows_x86_64_llvm\libcangjie-std-collection.a" />
+        <File Id="Id637cfc3decbb477e8ee4bc780d498ce8" Source=".\temp\cangjie\lib\windows_x86_64_llvm\libcangjie-std-collection.concurrent.a" />
+        <File Id="Idd7c0c590d22644f28b93386a284181a5" Source=".\temp\cangjie\lib\windows_x86_64_llvm\libcangjie-std-collection.concurrentffi.a" />
+        <File Id="Id3b0f5b6a750b473d834851bba0491f35" Source=".\temp\cangjie\lib\windows_x86_64_llvm\libcangjie-std-console.a" />
+        <File Id="Id70fe5d955173499dbd88b164e8c286b8" Source=".\temp\cangjie\lib\windows_x86_64_llvm\libcangjie-std-consoleffi.a" />
+        <File Id="Idf3d5a8dbfb4242ca96f746414511f9b8" Source=".\temp\cangjie\lib\windows_x86_64_llvm\libcangjie-std-convert.a" />
+        <File Id="Id47f43a6ebf1d4295a743f175d94a467a" Source=".\temp\cangjie\lib\windows_x86_64_llvm\libcangjie-std-convertffi.a" />
+        <File Id="Id8323caa593514352925d994b0001d82a" Source=".\temp\cangjie\lib\windows_x86_64_llvm\libcangjie-std-core.a" />
+        <File Id="Id012835bfae824f0fbd7cccc38e1bfd32" Source=".\temp\cangjie\lib\windows_x86_64_llvm\libcangjie-std-coreffi.a" />
+        <File Id="Id3c0d18c0f809408fbc4fb87dc2483d82" Source=".\temp\cangjie\lib\windows_x86_64_llvm\libcangjie-std-crypto.cipher.a" />
+        <File Id="Id06366176444b4701a7098b6e5065ac2f" Source=".\temp\cangjie\lib\windows_x86_64_llvm\libcangjie-std-crypto.digest.a" />
+        <File Id="Id12f6acc34e6248c2a1cb8d0f5ab0c2f7" Source=".\temp\cangjie\lib\windows_x86_64_llvm\libcangjie-std-database.sql.a" />
+        <File Id="Id35660b9dcc1546bd8da5a11d46813460" Source=".\temp\cangjie\lib\windows_x86_64_llvm\libcangjie-std-format.a" />
+        <File Id="Id8561f1d5c8cc4002b26c8e98cb5fcafa" Source=".\temp\cangjie\lib\windows_x86_64_llvm\libcangjie-std-formatffi.a" />
+        <File Id="Id0d75cd07e67244ddb7d92c80f413073b" Source=".\temp\cangjie\lib\windows_x86_64_llvm\libcangjie-std-fs.a" />
+        <File Id="Id075d2444821e48f780c51bcd2428cabb" Source=".\temp\cangjie\lib\windows_x86_64_llvm\libcangjie-std-fsffi.a" />
+        <File Id="Idb01d8b4cdbd54fe2b992670422133a62" Source=".\temp\cangjie\lib\windows_x86_64_llvm\libcangjie-std-io.a" />
+        <File Id="Id60ba0d9ef5c5496aa22df2ab74c4102f" Source=".\temp\cangjie\lib\windows_x86_64_llvm\libcangjie-std-log.a" />
+        <File Id="Ide7f2e039f0b34358b13704e8af6bb84a" Source=".\temp\cangjie\lib\windows_x86_64_llvm\libcangjie-std-math.a" />
+        <File Id="Id79d389f10cfa4c34832559740fb95c08" Source=".\temp\cangjie\lib\windows_x86_64_llvm\libcangjie-std-math.numeric.a" />
+        <File Id="Idcc5bd49a32ef48bfbfaa72668cbe8e56" Source=".\temp\cangjie\lib\windows_x86_64_llvm\libcangjie-std-math.numericffi.a" />
+        <File Id="Id604e4334522a426ab6836c147b4ebcb9" Source=".\temp\cangjie\lib\windows_x86_64_llvm\libcangjie-std-mathffi.a" />
+        <File Id="Id473fe2fed28b4d0aaa0fbe3bcfbb4591" Source=".\temp\cangjie\lib\windows_x86_64_llvm\libcangjie-std-net.a" />
+        <File Id="Idc244eb66fa8447cfb5ab207464cfd80f" Source=".\temp\cangjie\lib\windows_x86_64_llvm\libcangjie-std-objectpool.a" />
+        <File Id="Id9f08e318a6624d7e8ceb66ea22a07e9d" Source=".\temp\cangjie\lib\windows_x86_64_llvm\libcangjie-std-objectpoolffi.a" />
+        <File Id="Id7fb2dee97e5f46eaa31b699ff6a642cd" Source=".\temp\cangjie\lib\windows_x86_64_llvm\libcangjie-std-os.a" />
+        <File Id="Id90961b5d00c94028aff22833d0dbdcbc" Source=".\temp\cangjie\lib\windows_x86_64_llvm\libcangjie-std-os.posix.a" />
+        <File Id="Id1e553566d3cf4f6685a940a0639b0fcd" Source=".\temp\cangjie\lib\windows_x86_64_llvm\libcangjie-std-os.posixffi.a" />
+        <File Id="Id9b1e217e9b5e4c75bf17776c727cc06e" Source=".\temp\cangjie\lib\windows_x86_64_llvm\libcangjie-std-os.process.a" />
+        <File Id="Ida897de883b8e4dc791fcf11aa0851942" Source=".\temp\cangjie\lib\windows_x86_64_llvm\libcangjie-std-os.processffi.a" />
+        <File Id="Idde024a255dff43d9bb38764441ab3d7f" Source=".\temp\cangjie\lib\windows_x86_64_llvm\libcangjie-std-osffi.a" />
+        <File Id="Id9659cfc77dec47c4b02a93b57d8ea915" Source=".\temp\cangjie\lib\windows_x86_64_llvm\libcangjie-std-overflow.a" />
+        <File Id="Id36a9f249bfdd4c098e0c1e77b3e81f4c" Source=".\temp\cangjie\lib\windows_x86_64_llvm\libcangjie-std-random.a" />
+        <File Id="Idf232fa1066954873adaaf92030df40c5" Source=".\temp\cangjie\lib\windows_x86_64_llvm\libcangjie-std-randomffi.a" />
+        <File Id="Iddbbcbf96063d4eae96015442cf3296ed" Source=".\temp\cangjie\lib\windows_x86_64_llvm\libcangjie-std-reflect.a" />
+        <File Id="Id2aa925389a9443f1b856378625426ae6" Source=".\temp\cangjie\lib\windows_x86_64_llvm\libcangjie-std-regex.a" />
+        <File Id="Id6d06df8655de46ce95aee130febe4661" Source=".\temp\cangjie\lib\windows_x86_64_llvm\libcangjie-std-regexffi.a" />
+        <File Id="Id39d504a9eabe44aea0f54fba65d2b1d0" Source=".\temp\cangjie\lib\windows_x86_64_llvm\libcangjie-std-runtime.a" />
+        <File Id="Idb7c24708cb9c4e269b0d15e1643d8ebc" Source=".\temp\cangjie\lib\windows_x86_64_llvm\libcangjie-std-socket.a" />
+        <File Id="Iddacb76e278ea4415922f5a5afb58dbee" Source=".\temp\cangjie\lib\windows_x86_64_llvm\libcangjie-std-socketffi.a" />
+        <File Id="Id7ab1ce3599e54afca6e0c9210ab76711" Source=".\temp\cangjie\lib\windows_x86_64_llvm\libcangjie-std-sort.a" />
+        <File Id="Idcf26b2dd76cc4c2bb6a15fa62dc1035d" Source=".\temp\cangjie\lib\windows_x86_64_llvm\libcangjie-std-sync.a" />
+        <File Id="Ida2bb01aa94f04c3b91ec90350a559a13" Source=".\temp\cangjie\lib\windows_x86_64_llvm\libcangjie-std-time.a" />
+        <File Id="Ideaf72fa1fe524b1d929fd781b9869e5b" Source=".\temp\cangjie\lib\windows_x86_64_llvm\libcangjie-std-timeffi.a" />
+        <File Id="Id1e1a9689095342a8ac36c0055487ec24" Source=".\temp\cangjie\lib\windows_x86_64_llvm\libcangjie-std-unicode.a" />
+        <File Id="Id8e439941b60645dd91e3bf2c0038a6ed" Source=".\temp\cangjie\lib\windows_x86_64_llvm\libcangjie-std-unittest.a" />
+        <File Id="Id015f295c85fa4685ae16e85192345df6" Source=".\temp\cangjie\lib\windows_x86_64_llvm\libcangjie-std-unittest.common.a" />
+        <File Id="Id90d3a536f11d43cc8de93302af90cad7" Source=".\temp\cangjie\lib\windows_x86_64_llvm\libcangjie-std-unittest.diff.a" />
+        <File Id="Idf2af88190a0642f39ea8de019f63077c" Source=".\temp\cangjie\lib\windows_x86_64_llvm\libcangjie-std-unittest.mock.a" />
+        <File Id="Id43e8f536a315497f943762a385bd43a5" Source=".\temp\cangjie\lib\windows_x86_64_llvm\libcangjie-std-unittest.mock.internal.a" />
+        <File Id="Id6cfdf4ac86ae4dd4af471b1edd6b5a4e" Source=".\temp\cangjie\lib\windows_x86_64_llvm\libcangjie-std-unittest.mock.mockmacro.a" />
+        <File Id="Idc2ee04a9c076414c8747d1d11f9710ec" Source=".\temp\cangjie\lib\windows_x86_64_llvm\libcangjie-std-unittest.prop_test.a" />
+        <File Id="Id92bae4102806436789f11b0029354feb" Source=".\temp\cangjie\lib\windows_x86_64_llvm\libcangjie-std-unittest.testmacro.a" />
+        <File Id="Id5854874fdb864b87b3902699b8325e9f" Source=".\temp\cangjie\lib\windows_x86_64_llvm\libcangjie-std-unittestffi.a" />
+        <File Id="Id9c7469de057946ce9ed67a8c1c536d17" Source=".\temp\cangjie\lib\windows_x86_64_llvm\libclang_rt-builtins.a" />
+        <File Id="Idbd18bb0abdef4afdbaaac6255bef7d47" Source=".\temp\cangjie\lib\windows_x86_64_llvm\libclang_rt-profile.a" />
+      </Component>
+      <Component Id="Id32c568421e2b4a22b576a0c89f96aa4f" Guid="e8fab9ee-a802-4649-a0d6-89641620bdfe" Directory="runtime_lib_windows_x86_64_llvmDir">
+        <File Id="Id2ac4dafd71654ea49fd39335f13f103f" Source=".\temp\cangjie\runtime\lib\windows_x86_64_llvm\libcangjie-compress-zlib.dll" KeyPath="yes" />
+        <File Id="Id35b4ed47c999472f8f7b6588707270a8" Source=".\temp\cangjie\runtime\lib\windows_x86_64_llvm\libcangjie-crypto-crypto.dll" />
+        <File Id="Ida63346ab402146618510e31f65449c23" Source=".\temp\cangjie\runtime\lib\windows_x86_64_llvm\libcangjie-crypto-digest.dll" />
+        <File Id="Idef8d885f9f0a436980ead5a66e026ff9" Source=".\temp\cangjie\runtime\lib\windows_x86_64_llvm\libcangjie-crypto-keys.dll" />
+        <File Id="Id27573ba4de694714842306a8a65b47f4" Source=".\temp\cangjie\runtime\lib\windows_x86_64_llvm\libcangjie-crypto-x509.dll" />
+        <File Id="Id5f4d310054af438984b82562fefeac22" Source=".\temp\cangjie\runtime\lib\windows_x86_64_llvm\libcangjie-encoding-base64.dll" />
+        <File Id="Iddae638dd3e034c1886d7ec0daa4bba7f" Source=".\temp\cangjie\runtime\lib\windows_x86_64_llvm\libcangjie-encoding-hex.dll" />
+        <File Id="Id3b2b9efd05b942ceb8f142343f293dca" Source=".\temp\cangjie\runtime\lib\windows_x86_64_llvm\libcangjie-encoding-json.dll" />
+        <File Id="Idb6f182bc1c9c404ebe96120b1a30bd8f" Source=".\temp\cangjie\runtime\lib\windows_x86_64_llvm\libcangjie-encoding-json.stream.dll" />
+        <File Id="Iddc15b87c57d6479eba41803d80428cb6" Source=".\temp\cangjie\runtime\lib\windows_x86_64_llvm\libcangjie-encoding-url.dll" />
+        <File Id="Ida56438916ebe4df391b3ed1d272d1d6c" Source=".\temp\cangjie\runtime\lib\windows_x86_64_llvm\libcangjie-log.dll" />
+        <File Id="Id0705b229c97247c49e2479268655b4b2" Source=".\temp\cangjie\runtime\lib\windows_x86_64_llvm\libcangjie-net-http.dll" />
+        <File Id="Id79531e0c7a0a4ab385e7018896d25077" Source=".\temp\cangjie\runtime\lib\windows_x86_64_llvm\libcangjie-net-tls.dll" />
+        <File Id="Idd093059231d14bd192204d80aaa769be" Source=".\temp\cangjie\runtime\lib\windows_x86_64_llvm\libcangjie-numeric-bigint.dll" />
+        <File Id="Id793ccaa6bb604dc79f6359ca40f3d763" Source=".\temp\cangjie\runtime\lib\windows_x86_64_llvm\libcangjie-runtime.dll" />
+        <File Id="Id8c580f0508e34a738b1c57ec44ed53a0" Source=".\temp\cangjie\runtime\lib\windows_x86_64_llvm\libcangjie-serialization-serialization.dll" />
+        <File Id="Id031f011e6e664d699d9e24e17df76180" Source=".\temp\cangjie\runtime\lib\windows_x86_64_llvm\libcangjie-std-argopt.dll" />
+        <File Id="Idf589c63173d24f0b9af4301bc55fa713" Source=".\temp\cangjie\runtime\lib\windows_x86_64_llvm\libcangjie-std-ast.dll" />
+        <File Id="Ida04666a41bd84b12a59dfcabab17b6c9" Source=".\temp\cangjie\runtime\lib\windows_x86_64_llvm\libcangjie-std-binary.dll" />
+        <File Id="Id18cb63c214ff475b8d62caa62d363671" Source=".\temp\cangjie\runtime\lib\windows_x86_64_llvm\libcangjie-std-collection.concurrent.dll" />
+        <File Id="Id062ed0a82ce34c68b8c378cd57c4f2e1" Source=".\temp\cangjie\runtime\lib\windows_x86_64_llvm\libcangjie-std-collection.dll" />
+        <File Id="Id48dec5b66eb14ce79d0cd5d72a075c07" Source=".\temp\cangjie\runtime\lib\windows_x86_64_llvm\libcangjie-std-console.dll" />
+        <File Id="Id837a1b8b6c144aec82dfa4cdfd6b0c0f" Source=".\temp\cangjie\runtime\lib\windows_x86_64_llvm\libcangjie-std-convert.dll" />
+        <File Id="Id152eca81f017464c98352388ebad4342" Source=".\temp\cangjie\runtime\lib\windows_x86_64_llvm\libcangjie-std-core.dll" />
+        <File Id="Id91f23c0ea35b4cbd8f265f0a15a4db5d" Source=".\temp\cangjie\runtime\lib\windows_x86_64_llvm\libcangjie-std-crypto.cipher.dll" />
+        <File Id="Idb4aad209cdc9408e936d04dab51038af" Source=".\temp\cangjie\runtime\lib\windows_x86_64_llvm\libcangjie-std-crypto.digest.dll" />
+        <File Id="Idb0d6ceb0882945ecbbcbf01a9900fbd1" Source=".\temp\cangjie\runtime\lib\windows_x86_64_llvm\libcangjie-std-database.sql.dll" />
+        <File Id="Idd72391f7f30d48c2932e9df846f323c3" Source=".\temp\cangjie\runtime\lib\windows_x86_64_llvm\libcangjie-std-format.dll" />
+        <File Id="Id463d0bba1ba14fb9981576ddb7250b4d" Source=".\temp\cangjie\runtime\lib\windows_x86_64_llvm\libcangjie-std-fs.dll" />
+        <File Id="Idbf1ffb38910846388b346faf527393a6" Source=".\temp\cangjie\runtime\lib\windows_x86_64_llvm\libcangjie-std-io.dll" />
+        <File Id="Ide8fdaeca33de4c7aa241e1c91c0ceecd" Source=".\temp\cangjie\runtime\lib\windows_x86_64_llvm\libcangjie-std-log.dll" />
+        <File Id="Id55746e4882df43cd98c8c3a424aac72b" Source=".\temp\cangjie\runtime\lib\windows_x86_64_llvm\libcangjie-std-math.dll" />
+        <File Id="Ida925a0aba6e24d8083977534165dd5ac" Source=".\temp\cangjie\runtime\lib\windows_x86_64_llvm\libcangjie-std-math.numeric.dll" />
+        <File Id="Idb22f2a5578874f2fa7258f04dd7a9e51" Source=".\temp\cangjie\runtime\lib\windows_x86_64_llvm\libcangjie-std-net.dll" />
+        <File Id="Idbfaa54e1ae494bdaad022e8963b81db7" Source=".\temp\cangjie\runtime\lib\windows_x86_64_llvm\libcangjie-std-objectpool.dll" />
+        <File Id="Id5f587ab6f23c4c0ea8a26f68ec1b59c3" Source=".\temp\cangjie\runtime\lib\windows_x86_64_llvm\libcangjie-std-os.dll" />
+        <File Id="Id3ca17436370c4dfdace2d2568548a76d" Source=".\temp\cangjie\runtime\lib\windows_x86_64_llvm\libcangjie-std-os.posix.dll" />
+        <File Id="Id3f88630dfbe94c289e431276ac6df16a" Source=".\temp\cangjie\runtime\lib\windows_x86_64_llvm\libcangjie-std-os.process.dll" />
+        <File Id="Id1936f2afdd3743e3b120d5215534156c" Source=".\temp\cangjie\runtime\lib\windows_x86_64_llvm\libcangjie-std-overflow.dll" />
+        <File Id="Id4fe0226fa18f405da5eb84349f3e5243" Source=".\temp\cangjie\runtime\lib\windows_x86_64_llvm\libcangjie-std-random.dll" />
+        <File Id="Id421e9c631cea452ab3b7de9ee2199229" Source=".\temp\cangjie\runtime\lib\windows_x86_64_llvm\libcangjie-std-reflect.dll" />
+        <File Id="Idcd00e62fe6094275ad3f6b6a66efa1d3" Source=".\temp\cangjie\runtime\lib\windows_x86_64_llvm\libcangjie-std-regex.dll" />
+        <File Id="Id24bb49fb40ac47618a99676b6493e838" Source=".\temp\cangjie\runtime\lib\windows_x86_64_llvm\libcangjie-std-runtime.dll" />
+        <File Id="Idc7b3ade6fa934045b5ad5393890ee097" Source=".\temp\cangjie\runtime\lib\windows_x86_64_llvm\libcangjie-std-socket.dll" />
+        <File Id="Id2706042f177f4e9faff8113b6028e089" Source=".\temp\cangjie\runtime\lib\windows_x86_64_llvm\libcangjie-std-sort.dll" />
+        <File Id="Id7b1a00e1d88f44fa9f22c2bf16e4530e" Source=".\temp\cangjie\runtime\lib\windows_x86_64_llvm\libcangjie-std-sync.dll" />
+        <File Id="Id7f85075f6c224be5a4d8da96916443b0" Source=".\temp\cangjie\runtime\lib\windows_x86_64_llvm\libcangjie-std-time.dll" />
+        <File Id="Idd66beff797804d8c8494ccf27a51f742" Source=".\temp\cangjie\runtime\lib\windows_x86_64_llvm\libcangjie-std-unicode.dll" />
+        <File Id="Id8a507482dc4442cda37cf63c53861941" Source=".\temp\cangjie\runtime\lib\windows_x86_64_llvm\libcangjie-std-unittest.common.dll" />
+        <File Id="Idee41def242ba43d1aaac0755dc3022da" Source=".\temp\cangjie\runtime\lib\windows_x86_64_llvm\libcangjie-std-unittest.diff.dll" />
+        <File Id="Id906a67571f4d4ae0beb4d09247edeae1" Source=".\temp\cangjie\runtime\lib\windows_x86_64_llvm\libcangjie-std-unittest.dll" />
+        <File Id="Idcac428b91d864e54ab2e953e9e320a24" Source=".\temp\cangjie\runtime\lib\windows_x86_64_llvm\libcangjie-std-unittest.mock.dll" />
+        <File Id="Id4d7c205c0ea94ee7a71f90cc381477d8" Source=".\temp\cangjie\runtime\lib\windows_x86_64_llvm\libcangjie-std-unittest.mock.internal.dll" />
+        <File Id="Id3151709b00cf49a8b376a347050edf16" Source=".\temp\cangjie\runtime\lib\windows_x86_64_llvm\libcangjie-std-unittest.mock.mockmacro.dll" />
+        <File Id="Id85e548cb7d4244d0919504d9df8421a1" Source=".\temp\cangjie\runtime\lib\windows_x86_64_llvm\libcangjie-std-unittest.prop_test.dll" />
+        <File Id="Id3eaa90e3496742e3abcd975e796436d3" Source=".\temp\cangjie\runtime\lib\windows_x86_64_llvm\libcangjie-std-unittest.testmacro.dll" />
+        <File Id="Id7944495065bc4f0882171a98c18775a2" Source=".\temp\cangjie\runtime\lib\windows_x86_64_llvm\libsecurec.dll" />
+      </Component>
+      <Component Id="Id1e602c03dc6b4b59b305bda057e5da87" Guid="5c5eefd2-7a6c-43c0-a86c-d1669af68fdf" Directory="third_party_mingw_libDir">
+        <File Id="Ida2a9eb3172724086af22b9ad7198754f" Source=".\temp\cangjie\third_party\mingw\lib\crt2.o" KeyPath="yes" />
+        <File Id="Id797aab481d20450abd0b1bfbe70af961" Source=".\temp\cangjie\third_party\mingw\lib\crtbegin.o" />
+        <File Id="Idaae19b7907b9422bb1c1aab2a1f9c97f" Source=".\temp\cangjie\third_party\mingw\lib\crtend.o" />
+        <File Id="Id8d076e6ea05e49eb96356fce3b6403b2" Source=".\temp\cangjie\third_party\mingw\lib\dllcrt2.o" />
+        <File Id="Idf573e7ab1af24a21b3825047e67c1858" Source=".\temp\cangjie\third_party\mingw\lib\libadvapi32.a" />
+        <File Id="Id0dd82fcff55446dc90d7092d3724a8fc" Source=".\temp\cangjie\third_party\mingw\lib\libcrypt32.a" />
+        <File Id="Idc1f16113fc994bffaa81be5c57fb5715" Source=".\temp\cangjie\third_party\mingw\lib\libgcc_eh.a" />
+        <File Id="Idaf139eb3ba9249a8a8b00e074335179a" Source=".\temp\cangjie\third_party\mingw\lib\libgcc_s.a" />
+        <File Id="Id268ffd79ed6d4a54a6dc2894f0ad5276" Source=".\temp\cangjie\third_party\mingw\lib\libgcc.a" />
+        <File Id="Idd1f4f31d0fac4dda8b7ad9ec91ec1a5e" Source=".\temp\cangjie\third_party\mingw\lib\libkernel32.a" />
+        <File Id="Id06761df77fdf49db92b560032559a398" Source=".\temp\cangjie\third_party\mingw\lib\libm.a" />
+        <File Id="Id30ef0546165a4d7e878d5d14c625f047" Source=".\temp\cangjie\third_party\mingw\lib\libmingw32.a" />
+        <File Id="Idbdb9d9cfa0154f6f94c60c4afbf9e4e7" Source=".\temp\cangjie\third_party\mingw\lib\libmingwex.a" />
+        <File Id="Id7e81844b427a46808019dd44ece6444b" Source=".\temp\cangjie\third_party\mingw\lib\libmoldname.a" />
+        <File Id="Id74b7ccad49fc4ef9b72a3278261b4ca7" Source=".\temp\cangjie\third_party\mingw\lib\libmsvcrt.a" />
+        <File Id="Idb6a5f77f5fe04b52b1aa8240618b0025" Source=".\temp\cangjie\third_party\mingw\lib\libpthread.a" />
+        <File Id="Id2c77ceaf069047e4ab941b673568220d" Source=".\temp\cangjie\third_party\mingw\lib\libshell32.a" />
+        <File Id="Id2fc940460e2f4c53aff42c17eb771ee7" Source=".\temp\cangjie\third_party\mingw\lib\libssp_nonshared.a" />
+        <File Id="Id2d5c9ac872c54897a9bc59606e380fa4" Source=".\temp\cangjie\third_party\mingw\lib\libssp.a" />
+        <File Id="Id88c4e24616d742b9985a116a824e0949" Source=".\temp\cangjie\third_party\mingw\lib\libuser32.a" />
+        <File Id="Idd43d85d841e4431b809a8c84dddf6c72" Source=".\temp\cangjie\third_party\mingw\lib\libws2_32.a" />
+      </Component>
+      <Component Id="Id0f76a33d413641c2812d90b33301b863" Guid="548d8141-5617-4826-a263-b8e57d127b0d" Directory="modules_windows_x86_64_llvm_netDir">
+        <File Id="Idd6a8461dc9604824bc1db70b34cf0100" Source=".\temp\cangjie\modules\windows_x86_64_llvm\net\net.http.bchir2" KeyPath="yes" />
+        <File Id="Idc9bf097b7b0c49e48475b0849f0504a5" Source=".\temp\cangjie\modules\windows_x86_64_llvm\net\net.http.cjo" />
+        <File Id="Idf215cfa7880f4fce9de6d07e91a49236" Source=".\temp\cangjie\modules\windows_x86_64_llvm\net\net.http.full.bchir2" />
+        <File Id="Id907f9352cb3048ca9cc2be152e68b8b4" Source=".\temp\cangjie\modules\windows_x86_64_llvm\net\net.tls.bchir2" />
+        <File Id="Id2f48be42285140b6bf104e8723ef6e98" Source=".\temp\cangjie\modules\windows_x86_64_llvm\net\net.tls.cjo" />
+        <File Id="Idc0c91465a8ce4bf683cbe42cd0fa393a" Source=".\temp\cangjie\modules\windows_x86_64_llvm\net\net.tls.full.bchir2" />
+      </Component>
+      <Component Id="Id305b9e2616674224a7800c2abe6c9718" Guid="09e133ea-6e85-4660-bb61-872298759603" Directory="libDir">
+        <File Id="Id0727d7d002074352a11f824b0f93277f" Source=".\temp\cangjie\lib\libcangjie-lsp.dll.a" KeyPath="yes" />
+        <File Id="Id604e832bf24d4b7897e93e58ab4b6ce3" Source=".\temp\cangjie\lib\libstdffi.dll" />
+      </Component>
+      <Component Id="Idcbb82dd3feef4112aaba0b32c370f0ab" Guid="687fec85-c8cf-4669-adab-5a0d3a968d6f" Directory="modulesDir">
+        <CreateFolder />
+      </Component>
+    </ComponentGroup>
+    <ComponentGroup Id="EnvironmentVariables" Directory="INSTALLFOLDER">
+      <Component Id="CangjieEnvironmentVariables" Guid="a29b7576-e6fa-419a-96bf-d50e58c12c8f">
+        <!-- 设置 CANGJIE_HOME 环境变量 -->
+        <Environment Id="CANGJIE_HOME" Name="CANGJIE_HOME" Value="[INSTALLFOLDER]" Permanent="no" Action="set" System="yes" />
+        <!-- 添加到 PATH 环境变量 - 运行时库路径 -->
+        <Environment Id="PATH_RUNTIME_LIB" Name="PATH" Value="[INSTALLFOLDER]runtime\lib\windows_x86_64_llvm;" Permanent="no" Part="first" Action="set" System="yes" />
+        <!-- 添加到 PATH 环境变量 - 库路径 -->
+        <Environment Id="PATH_LIB" Name="PATH" Value="[INSTALLFOLDER]lib\windows_x86_64_llvm;" Permanent="no" Part="first" Action="set" System="yes" />
+        <!-- 添加到 PATH 环境变量 - bin 目录 -->
+        <Environment Id="PATH_BIN" Name="PATH" Value="[INSTALLFOLDER]bin;" Permanent="no" Part="first" Action="set" System="yes" />
+        <!-- 添加到 PATH 环境变量 - 工具 bin 目录 -->
+        <Environment Id="PATH_TOOLS_BIN" Name="PATH" Value="[INSTALLFOLDER]tools\bin;" Permanent="no" Part="first" Action="set" System="yes" />
+        <!-- 添加到 PATH 环境变量 - 工具 lib 目录 -->
+        <Environment Id="PATH_TOOLS_LIB" Name="PATH" Value="[INSTALLFOLDER]tools\lib;" Permanent="no" Part="first" Action="set" System="yes" />
+      </Component>
+    </ComponentGroup>
+    <!-- Directory structure will be generated dynamically by build.ps1 -->
+    <DirectoryRef Id="INSTALLFOLDER">
+      <Directory Id="binDir" Name="bin" />
+      <Directory Id="libDir" Name="lib">
+        <Directory Id="lib_windows_x86_64_llvmDir" Name="windows_x86_64_llvm" />
+      </Directory>
+      <Directory Id="modulesDir" Name="modules">
+        <Directory Id="modules_windows_x86_64_llvmDir" Name="windows_x86_64_llvm">
+          <Directory Id="modules_windows_x86_64_llvm_compressDir" Name="compress" />
+          <Directory Id="modules_windows_x86_64_llvm_cryptoDir" Name="crypto" />
+          <Directory Id="modules_windows_x86_64_llvm_encodingDir" Name="encoding" />
+          <Directory Id="modules_windows_x86_64_llvm_logDir" Name="log" />
+          <Directory Id="modules_windows_x86_64_llvm_netDir" Name="net" />
+          <Directory Id="modules_windows_x86_64_llvm_numericDir" Name="numeric" />
+          <Directory Id="modules_windows_x86_64_llvm_serializationDir" Name="serialization" />
+          <Directory Id="modules_windows_x86_64_llvm_stdDir" Name="std" />
+        </Directory>
+      </Directory>
+      <Directory Id="runtimeDir" Name="runtime">
+        <Directory Id="runtime_libDir" Name="lib">
+          <Directory Id="runtime_lib_windows_x86_64_llvmDir" Name="windows_x86_64_llvm" />
+        </Directory>
+      </Directory>
+      <Directory Id="third_partyDir" Name="third_party">
+        <Directory Id="third_party_llvmDir" Name="llvm">
+          <Directory Id="third_party_llvm_binDir" Name="bin" />
+          <Directory Id="third_party_llvm_libDir" Name="lib" />
+        </Directory>
+        <Directory Id="third_party_mingwDir" Name="mingw">
+          <Directory Id="third_party_mingw_binDir" Name="bin" />
+          <Directory Id="third_party_mingw_libDir" Name="lib" />
+        </Directory>
+      </Directory>
+      <Directory Id="toolsDir" Name="tools">
+        <Directory Id="tools_binDir" Name="bin" />
+        <Directory Id="tools_configDir" Name="config" />
+        <Directory Id="tools_libDir" Name="lib" />
+      </Directory>
+    </DirectoryRef>
+  </Fragment>
+</Wix>

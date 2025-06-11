@@ -1,0 +1,9 @@
+PackageIdentifier: Cangjie.CangjieInstaller
+PackageVersion: 0.53.18
+PackageLocale: en-US
+Publisher: Cangjie Team
+PackageName: Cangjie Installer
+License: Proprietary
+ShortDescription: Installer for Cangjie Input Method
+ManifestType: defaultLocale
+ManifestVersion: 1.1.0

@@ -1,0 +1,11 @@
+PackageIdentifier: Cangjie.CangjieInstaller
+PackageVersion: 0.53.18
+MinimumOSVersion: 10.0.0.0
+InstallerType: msi
+Installers:
+  - Architecture: x64
+    InstallerUrl: https://gitcode.com/geexcode/winget4cj/releases/download/0.53.18/CangjieInstaller.msi
+    InstallerSha256: A392E4351CBADBB2A76A61A62A46339BF4FBCC848DAFAE762F1D575D73AA2C72
+    ProductCode: BFAC0908-B299-421E-99C4-07ED842801C2
+ManifestType: installer
+ManifestVersion: 1.1.0
